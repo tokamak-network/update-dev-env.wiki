@@ -10,7 +10,7 @@ repository : ton-staking-v2([v2.5-audit-merge](https://github.com/tokamak-networ
 
 ### Findings
 
-#### Unnecessary validation during registration of Rollup Config
+#### Unnecessary validation during registration of Rollup Config #01
 
 There is an issue with `optimismPortal` double checking if the address is `address(0)`.
 
@@ -27,3 +27,19 @@ if (_type == 2) {
     if (portal_ == address(0)) revert PortalError();
 ```
 https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/layer2/L1BridgeRegistryV1_1.sol#L383
+
+#### Unnecessary validation during registration of Rollup Config #02
+
+There is an issue with `l1StandardBridge` double checking if the address is `address(0)`.
+
+```
+if (l1Bridge_ != address(0)) {
+    if (_type == 1) {
+        if (info.rollupType == 0 && !l1Bridge[l1Bridge_]) valid = true;
+```
+https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/layer2/L1BridgeRegistryV1_1.sol#L408
+
+```
+if (bridge_ == address(0)) revert BridgeError();
+```
+https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/layer2/L1BridgeRegistryV1_1.sol#L376

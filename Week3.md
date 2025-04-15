@@ -81,3 +81,15 @@ if (_type == 1) {
 }
 ```
 https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/layer2/L1BridgeRegistryV1_1.sol#L408
+
+#### Improper Validation for Addresses
+We need to make sure that `_operateContract`, `_committee`, and `_seigManager` are all non-zero addresses, but due to incorrect operator usage, if any of them are not zero addresses, they will not revert.
+```
+require(
+    _operateContract != address(0)
+    || _committee != address(0)
+    || _seigManager != address(0),
+    "Candidate: input is zero"
+);
+```
+https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/dao/CandidateAddOnV1_1.sol#L39

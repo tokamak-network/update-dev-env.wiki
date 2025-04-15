@@ -61,3 +61,22 @@ if (info.rollupType != 0) revert RegisterError(2);
 if (!_availableForRegistration(rollupConfig, _type)) revert RegisterError(3);
 ```
 https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/layer2/L1BridgeRegistryV1_1.sol#L371
+
+#### Lack of Validation for `l1StandardBridge` for Type2 rollup config
+
+When registering a rollup config of `type2`, both `l1StandardBridge` and optimismPortal are used, but address validation is only performed for `optimismPortal`.
+
+```
+if (_type == 1) {
+    if (info.rollupType == 0 && !l1Bridge[l1Bridge_])
+        valid = true;
+} else if (_type == 2) {
+    address portal_ = IOptimismSystemConfig(rollupConfig)
+        .optimismPortal();
+    if (portal_ != address(0)) {
+        if (info.rollupType == 0 && !portal[portal_] && !l1Bridge[l1Bridge_])
+            valid = true;
+    }
+}
+```
+https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/layer2/L1BridgeRegistryV1_1.sol#L408

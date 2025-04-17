@@ -7,9 +7,9 @@ repository : ton-staking-v2([v2.5-audit-merge](https://github.com/tokamak-networ
 * [x] Change `hardhat.config.ts` to support multiple networks
  - `hardhat test` 또는 `hardhat coverage` 명령어를 사용할 때는 `defaultNetwork`를 `hardhat`으로 설정하고, `process.env.NETWORK`에 설정된 네트워크의 RPC 주소에서 fork하는 형태로 변경
 * [x] Change to read API KEYs, etc. from the `.env` file
-* [ ] Add a test case for CandidateAddon Contracts(CandidateAddOnProxy, CandidateAddOnStorage.sol, CandidateAddOnStorage1.sol, CandidateAddOnV1_1.sol)
+* [ ] Add a test case for CandidateAddon Contracts(CandidateAddOnProxy, CandidateAddOnStorage.sol, CandidateAddOnStorage1.sol, CandidateAddOnV1_1.sol) [In Progress]
 * [ ] Add a test case for DAOCommittee Contracts(DAOCommittee_V1.sol)
-* [ ] Organizing coding conventions for test cases
+* [x] Organizing coding conventions for test cases
 
 ### Findings
 

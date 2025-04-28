@@ -3,3 +3,23 @@ repository : ton-staking-v2([v2.5-audit-merge](https://github.com/tokamak-networ
 ### To-Do List
 * [ ] Add a test case for CandidateAddOn Contracts(CandidateAddOnProxy, CandidateAddOnStorage.sol, CandidateAddOnStorage1.sol, CandidateAddOnV1_1.sol) [In Progress]
 * [ ] Add a test case for DAOCommittee Contracts(DAOCommittee_V1.sol) [In Progress]
+
+### Findings
+
+#### Unnecessary parameter in the deploy method of the CandidateAddOnFactory
+
+The `deploy` method takes `_committee` as a parameter and checks to see if it matches the `daoCommittee` storage, which seems unnecessary as it is more efficient to reuse the `daoCommittee` directly.
+
+```
+function deploy(
+    address _sender,
+    string memory _name,
+    address _committee,
+    address _seigManager
+)
+    public onlyDAOCommittee
+    returns (address)
+{
+    require(daoCommittee == _committee, "different daoCommittee");
+```
+https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/dao/factory/CandidateAddOnFactory.sol#L72

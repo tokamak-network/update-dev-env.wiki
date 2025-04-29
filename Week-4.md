@@ -35,6 +35,7 @@ require(
     "fail requestWithdraw"
 );
 ```
+https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/layer2/OperatorManagerV1_1.sol#L169
 
 #### Unnecessary `require` statement in `processRequest` method of `OperatorManagerV1_1` contract
 The `processRequest` method checks the return value of the `DepositManagerV1_1` contract's `processRequest` method, but the contract always returns `true` or reverts itself, so the corresponding `require` syntax is unnecessary.
@@ -44,3 +45,27 @@ require(
     "fail processRequest"
 );
 ```
+https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/layer2/OperatorManagerV1_1.sol#L169
+
+#### Unused Methods in `OperatorManagerV1_1` contract
+
+The `_depositTo`, `_onAapproveHoldingAmount` methods in the operator contract are unnecessary because they are not currently used.
+
+```
+function _depositTo(address layer2, address to) internal {
+    address _depositManager = depositManager();
+    uint256 amount = _onAapproveHoldingAmount(_depositManager);
+    if (amount != 0) IDepositManager(_depositManager).deposit(layer2, to, amount);
+}
+
+function _onAapproveHoldingAmount(address to) internal returns (uint256) {
+    address _wton = wton();
+    uint256 amount = IERC20(_wton).balanceOf(address(this));
+    if(amount != 0) {
+        uint256 allowance = IERC20(_wton).allowance(address(this), to);
+        if (allowance < amount) IERC20(_wton).approve(to, type(uint256).max);
+    }
+    return amount;
+}
+```
+https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/layer2/OperatorManagerV1_1.sol#L247-L261

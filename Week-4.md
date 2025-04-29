@@ -49,9 +49,13 @@ https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contract
 
 #### Unused Methods in `OperatorManagerV1_1` contract
 
-The `_depositTo`, `_onAapproveHoldingAmount` methods in the operator contract are unnecessary because they are not currently used.
+The `_nonZeroAddress`, `_depositTo`, `_onAapproveHoldingAmount` methods in the operator contract are unnecessary because they are not currently used.
 
 ```
+function _nonZeroAddress(address _addr) internal pure {
+    if (_addr == address(0)) revert ZeroAddressError();
+}
+...
 function _depositTo(address layer2, address to) internal {
     address _depositManager = depositManager();
     uint256 amount = _onAapproveHoldingAmount(_depositManager);
@@ -69,3 +73,4 @@ function _onAapproveHoldingAmount(address to) internal returns (uint256) {
 }
 ```
 https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/layer2/OperatorManagerV1_1.sol#L247-L261
+https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/layer2/OperatorManagerV1_1.sol#L227-L229

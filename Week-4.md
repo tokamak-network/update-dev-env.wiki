@@ -25,7 +25,7 @@ function deploy(
 https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/dao/factory/CandidateAddOnFactory.sol#L72
 
 #### Unnecessary `require` statement in `requestWithdrawal` method of `OperatorManagerV1_1` contract
-The `requesetWithdraw` method checks the return value of the `DepositManagerV1_1` contract's `requestWithdraw` method, but the contract always returns `true` or reverts itself, so the corresponding `require` syntax is unnecessary.
+The `requestWithdrawal` method checks the return value of the `DepositManagerV1_1` contract's `requestWithdraw` method, but the contract always returns `true` or reverts itself, so the corresponding `require` syntax is unnecessary.
 ```
 require(
     IDepositManager(depositManager()).requestWithdrawal(
@@ -33,5 +33,14 @@ require(
         amount
     ),
     "fail requestWithdraw"
+);
+```
+
+#### Unnecessary `require` statement in `processRequest` method of `OperatorManagerV1_1` contract
+The `processRequest` method checks the return value of the `DepositManagerV1_1` contract's `processRequest` method, but the contract always returns `true` or reverts itself, so the corresponding `require` syntax is unnecessary.
+```
+require(
+    IDepositManager(depositManager()).processRequest(candidate, false),
+    "fail processRequest"
 );
 ```

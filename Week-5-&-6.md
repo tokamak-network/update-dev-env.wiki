@@ -48,3 +48,35 @@ function _registerCandidateAddOn(
     if (operator == address(0)) revert RegisterError(1);
 ```
 https://github.com/tokamak-network/update-dev-env/blob/main/contracts/layer2/Layer2ManagerV1_1.sol#L545
+
+#### An unnecessary validation exists in the `pauseCandidateAddOn` method of the `Layer2ManagerV1_1` contract.
+
+The `pauseCandidateAddOn` method checks info.status and verifies that the `candidateAddOn` is registered, which is an unnecessary check since the `candidateAddOn `is not registered and `info.status` is 0.
+
+```
+if (info.status != 1) revert StatusError();
+
+address _layer2 = operatorInfo[info.operatorManager].candidateAddOn;
+_nonZeroAddress(_layer2);
+```
+https://github.com/tokamak-network/update-dev-env/blob/main/contracts/layer2/Layer2ManagerV1_1.sol#L207-L210
+
+#### An unnecessary validation exists in the `pauseCandidateAddOn` method of the `Layer2ManagerV1_1` contract.
+
+The `pauseCandidateAddOn` method calls the seigManager's `excludeFromL2Seigniorage` method and checks the result, which is an unnecessary validation because that method always returns `true` and reverts inside that method if something goes wrong.
+
+```
+if (!ISeigManager(seigManager).excludeFromL2Seigniorage(_layer2))
+    revert ExcludeError();
+```
+https://github.com/tokamak-network/update-dev-env/blob/main/contracts/layer2/Layer2ManagerV1_1.sol#L212
+
+```
+function excludeFromL2Seigniorage(address layer2) external returns (bool) {
+    _onlyLayer2Manager();
+    _pauseLayer2Tvl(layer2);
+    emit ExcludedFromL2Seigniorage(layer2);
+    return true;
+}
+```
+https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/stake/managers/SeigManagerV1_3.sol#L162

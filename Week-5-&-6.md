@@ -80,3 +80,42 @@ function excludeFromL2Seigniorage(address layer2) external returns (bool) {
 }
 ```
 https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/stake/managers/SeigManagerV1_3.sol#L162
+
+#### An unnecessary validation exists in the `unpauseCandidateAddOn` method of the `Layer2ManagerV1_1` contract.
+
+The `unpauseCandidateAddOn` method checks info.status and verifies that the `candidateAddOn` is registered, which is an unnecessary check since the `candidateAddOn `is not registered and `info.status` is 0.
+
+```
+function unpauseCandidateAddOn(
+    address rollupConfig
+) external onlyL1BridgeRegistry ifFree {
+    SeqSeigStatus memory info = rollupConfigInfo[rollupConfig];
+    // require(info.stateIssue == 2, "not in pause status");
+    if (info.status != 2) revert StatusError();
+
+    address _layer2 = operatorInfo[info.operatorManager].candidateAddOn;
+    _nonZeroAddress(_layer2);
+```
+https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/layer2/Layer2ManagerV1_1.sol#L203-L204
+
+#### An unnecessary validation exists in the `unpauseCandidateAddOn` method of the `Layer2ManagerV1_1` contract.
+
+The `unpauseCandidateAddOn` method calls the seigManager's `includeFromL2Seigniorage` method and checks the result, which is an unnecessary validation because that method always returns `true` and reverts inside that method if something goes wrong.
+
+```
+if (!ISeigManager(seigManager).includeFromL2Seigniorage(_layer2)) revert IncludeError();
+```
+https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/layer2/Layer2ManagerV1_1.sol#L209C1-L209C97
+
+```
+function includeFromL2Seigniorage(address layer2) external returns (bool) {
+    _onlyLayer2Manager();
+    _unpauseLayer2Tvl(layer2);
+
+    require(!_isPauseL2Seigniorage(layer2), "error includeFromL2Seigniorage");
+
+    emit IncludedFromL2Seigniorage(layer2);
+    return true;
+}
+```
+https://github.com/tokamak-network/ton-staking-v2/blob/v2.5-audit-merge/contracts/stake/managers/SeigManagerV1_3.sol#L172

@@ -1,5 +1,7 @@
 repository : ton-staking-v2([v2.5-audit-merge](https://github.com/tokamak-network/ton-staking-v2/tree/v2.5-audit-merge))
 
+![image](https://github.com/user-attachments/assets/b3d431d6-a2a8-46fe-9697-61c726fa0864)
+
 ### Findings
 
 #### Unnecessary `require` statement in `_transferDepositAmount` method of `Layer2ManagerV1_1` contract

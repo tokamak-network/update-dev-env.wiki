@@ -2,6 +2,13 @@ repository : ton-staking-v2([v2.5-audit-merge](https://github.com/tokamak-networ
 
 ![image](https://github.com/user-attachments/assets/b3d431d6-a2a8-46fe-9697-61c726fa0864)
 
+### To-Do List
+* [x] Add a test case for CandidateAddOn Contracts(CandidateAddOnProxy, CandidateAddOnStorage.sol, CandidateAddOnStorage1.sol, CandidateAddOnV1_1.sol) [In Progress]
+* [ ] Add a test case for DAOCommittee Contracts(DAOCommittee_V1.sol) [In Progress]
+* [ ] Add a test case for DAOCommittee Contracts(SeigManagerV1.sol) [In Progress]
+* [ ] Add a test case for DAOCommittee Contracts(SeigManagerV1_2.sol) [In Progress]
+* [ ] Add a test case for DAOCommittee Contracts(SeigManagerV1_3.sol) [In Progress]
+
 ### Findings
 
 #### Unnecessary `require` statement in `_transferDepositAmount` method of `Layer2ManagerV1_1` contract

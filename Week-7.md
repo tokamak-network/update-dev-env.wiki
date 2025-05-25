@@ -9,3 +9,9 @@ repository : ton-staking-v2([v2.5-audit-merge](https://github.com/tokamak-networ
 * [ ] Add a test case for SeigManager Contracts(SeigManagerV1_3.sol) [In Progress]
 * [ ] Improve issue management method
 * [ ] Developing test guides([link](https://github.com/MolochVentures/moloch/tree/master/test#readme))
+
+### Configure a test environment for SeigManager
+
+SeigManager is one of the most important part of Tokamak Network ecosystem. I've been writing test cases for it since this week, and I'm currently developing mock contracts and designing unit test scenarios to test the seigniorage distribution logic with as much flexibility as possible.
+
+Some of the logic for SeigManager has been tested, and I'm working on unit tests for the updateSeigniorage method.
